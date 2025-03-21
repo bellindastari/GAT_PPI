@@ -12,21 +12,21 @@ from metrics import get_metrics, get_mse
 from data_prepare import dataset, trainloader, testloader
 from gat import AttGNN
 
-# 🛠️ Gunakan GPU jika tersedia
+# Gunakan GPU jika tersedia
 device = torch.device("cuda:1" if torch.cuda.is_available() else "cpu")
 
-# 🛠️ Inisialisasi Model
+# Inisialisasi Model
 model = AttGNN().to(device)
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 scheduler = MultiStepLR(optimizer, milestones=[1, 5], gamma=0.5)
 loss_func = nn.MSELoss()
 
-# 🛠️ Konfigurasi Early Stopping
+# Konfigurasi Early Stopping
 n_epochs_stop = 6
 epochs_no_improve = 0
 early_stop = False
 
-# 🛠️ Variabel untuk Menyimpan Performa Terbaik
+# Variabel untuk Menyimpan Performa Terbaik
 best_metrics = {
     "Loss": float("inf"),
     "Accuracy": 0,
@@ -38,14 +38,14 @@ best_metrics = {
 best_model_path = "./save_gat/GAT_best.pth"
 os.makedirs(os.path.dirname(best_model_path), exist_ok=True)
 
-# 🛠️ Logging Loss untuk Visualisasi
+# Logging Loss untuk Visualisasi
 train_loss_list = []
 val_loss_list = []
 
-# 🛠️ Training Loop
-num_epochs = 150
+# Training Loop
+num_epochs = 145
 for epoch in range(num_epochs):
-    # ✅ Training
+    # Training
     model.train()
     train_predictions = torch.Tensor()
     train_labels = torch.Tensor()
@@ -67,7 +67,7 @@ for epoch in range(num_epochs):
     scheduler.step()
     train_loss_list.append(loss.item())
 
-    # ✅ Evaluasi Model (Validation)
+    # Evaluasi Model (Validation)
     model.eval()
     G, P = [], []
     with torch.no_grad():
@@ -81,20 +81,20 @@ for epoch in range(num_epochs):
     val_loss = get_mse(G, P)
     val_loss_list.append(val_loss)
 
-    # ✅ Menghitung Semua Metrik Evaluasi
+    # Menghitung Semua Metrik Evaluasi
     metrics = get_metrics(G, P, threshold=0.5)
 
-    # ✅ Logging Hasil
+    # Logging Hasil
     print(f"\nEpoch {epoch+1}/{num_epochs}")
-    print(f"  🟢 Train Loss: {loss:.4f}")
-    print(f"  🔵 Validation Loss: {val_loss:.4f}")
-    print(f"  ✅ Accuracy: {metrics['Accuracy']:.4f}")
-    print(f"  ✅ Sensitivity: {metrics['Sensitivity (Recall)']:.4f}")
-    print(f"  ✅ Specificity: {metrics['Specificity']:.4f}")
-    print(f"  ✅ F1-Score: {metrics['F1-Score']:.4f}")
-    print(f"  ✅ AUROC: {metrics['AUROC']:.4f}")
+    print(f"  Train Loss: {loss:.4f}")
+    print(f"  Validation Loss: {val_loss:.4f}")
+    print(f"  Accuracy: {metrics['Accuracy']:.4f}")
+    print(f"  Sensitivity: {metrics['Sensitivity (Recall)']:.4f}")
+    print(f"  Specificity: {metrics['Specificity']:.4f}")
+    print(f"  F1-Score: {metrics['F1-Score']:.4f}")
+    print(f"  AUROC: {metrics['AUROC']:.4f}")
 
-    # ✅ Simpan Model Jika Metrik Meningkat
+    # Simpan Model Jika Metrik Meningkat
     improved = False
     for key in best_metrics.keys():
         if key == "Loss":
@@ -108,25 +108,25 @@ for epoch in range(num_epochs):
 
     if improved:
         torch.save(model.state_dict(), best_model_path)
-        print(f"📌 Model terbaik disimpan dengan metrik terbaik yang diperbarui.")
+        print(f" Model terbaik disimpan dengan metrik terbaik yang diperbarui.")
 
-    # ✅ Early Stopping
+    # Early Stopping
     if val_loss < best_metrics["Loss"]:
         epochs_no_improve = 0
     else:
         epochs_no_improve += 1
 
     if epoch > 5 and epochs_no_improve == n_epochs_stop:
-        print("⏹️ Early stopping! Model berhenti berlatih.")
+        print(" Early stopping! Model berhenti berlatih.")
         early_stop = True
         break
 
-# ✅ Cetak Metrik Terbaik Setelah Pelatihan
-print("\n🎯 Model selesai dilatih dengan hasil terbaik:")
+# Cetak Metrik Terbaik Setelah Pelatihan
+print("\n Model selesai dilatih dengan hasil terbaik:")
 for key, value in best_metrics.items():
-    print(f"🏆 Best {key}: {value:.4f}")
+    print(f" Best {key}: {value:.4f}")
 
-# 🛠️ Plot Training & Validation Loss
+# Plot Training & Validation Loss
 plt.figure(figsize=(8,5))
 plt.plot(range(len(train_loss_list)), train_loss_list, label="Train Loss")
 plt.plot(range(len(val_loss_list)), val_loss_list, label="Validation Loss")
