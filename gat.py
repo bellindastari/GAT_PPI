@@ -71,6 +71,6 @@ class AttGNN(nn.Module):
         out = self.sigmoid(out)
         return out
 
-# Inisialisasi model dengan 3 lapisan GNN
+# Inisialisasi model dengan 1 lapisan GNN
 net_GAT = AttGNN(num_gnn_layers=1)
 print(net_GAT)
