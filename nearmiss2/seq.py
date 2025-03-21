@@ -20,13 +20,13 @@ for protein1, seq1, protein2, seq2, interaction in data:
     try:
         hi1 = extract_hydropathy(seq1)
     except Exception as e:
-        print(f"⚠️ HI gagal untuk {protein1}: {e}")
+        print(f" HI gagal untuk {protein1}: {e}")
         hi1 = np.zeros(len(seq1))  # Jika gagal, isi dengan nol
 
     try:
         hi2 = extract_hydropathy(seq2)
     except Exception as e:
-        print(f"⚠️ HI gagal untuk {protein2}: {e}")
+        print(f" HI gagal untuk {protein2}: {e}")
         hi2 = np.zeros(len(seq2))  # Jika gagal, isi dengan nol
 
     # Pastikan semua fitur memiliki panjang yang sama dengan padding
@@ -44,4 +44,4 @@ all_features = np.array(all_features, dtype=np.float32)
 
 # Simpan sebagai .npy
 np.save("protein_features_HI.npy", all_features)
-print(f"✅ Ekstraksi fitur selesai. Data disimpan dalam 'protein_features_HI.npy' dengan shape {all_features.shape}.")
+print(f" Ekstraksi fitur selesai. Data disimpan dalam 'protein_features_HI.npy' dengan shape {all_features.shape}.")
