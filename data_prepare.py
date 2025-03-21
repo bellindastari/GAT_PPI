@@ -1,5 +1,3 @@
-
-# note that this custom dataset is not prepared on the top of geometric Dataset(pytorch's inbuilt)
 import os
 import torch
 import glob
@@ -36,8 +34,6 @@ class LabelledDataset(Dataset_n):
       #print(f'Here lies {glob.glob(prot_2)}')
       prot_2 = torch.load(glob.glob(prot_2)[0],weights_only=False)
       return prot_1, prot_2, torch.tensor(self.label[index])
-
-
 
 dataset = LabelledDataset(npy_file = npy_file ,processed_dir= processed_dir)
 
