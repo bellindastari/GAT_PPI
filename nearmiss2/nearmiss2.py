@@ -24,8 +24,7 @@ resampled_indices = X_resampled[:, 0].astype(int)  # Ambil indeks sebagai intege
 # Simpan indeks yang dipilih oleh NearMiss
 np.save("resampled_indices.npy", resampled_indices)
 
-print(f"✅ Dataset berhasil diseimbangkan. Indeks yang dipilih oleh NearMiss disimpan.")
-
+print(f" Dataset berhasil diseimbangkan. Indeks yang dipilih oleh NearMiss disimpan.")
 
 
 # Load dataset asli (protein, sequence, interaksi)
@@ -40,5 +39,5 @@ balanced_data = original_data[resampled_indices]
 # Simpan dataset yang telah dikembalikan ke format awal
 np.save("balanced_protein_interactions_original.npy", balanced_data)
 
-print(f"✅ Dataset berhasil dikembalikan ke format awal dan disimpan sebagai 'balanced_protein_interactions_original.npy'.")
+print(f" Dataset berhasil dikembalikan ke format awal dan disimpan sebagai 'balanced_protein_interactions_original.npy'.")
 
