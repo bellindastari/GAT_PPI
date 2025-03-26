@@ -43,7 +43,7 @@ print("Size is : ")
 print(size)
 seed = 42
 torch.manual_seed(seed)
-#print(math.floor(0.8 * size))
+#print(math.floor(0.9 * size))
 #Make iterables using dataloader class  
 trainset, testset = torch.utils.data.random_split(dataset, [math.floor(0.9 * size), size - math.floor(0.9 * size) ])
 #print(trainset[0])
